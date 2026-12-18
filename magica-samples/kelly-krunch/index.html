@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d1240">
+<title>Kelly Krunch: The Great Feast Quest — Magica Edition</title>
+<meta name="description" content="Magica Edition sample of Kelly Krunch: The Great Feast Quest with upgraded art, voices, sound effects, and music.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kelly Krunch Magica">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/lilita.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
+</head><body data-state="boot">
+<canvas id="cv" aria-label="Kelly Krunch game board"></canvas><div id="sp"></div>
+<div id="hud" hidden><button id="bMute" class="hb" type="button" aria-label="Sound on or off">🔊</button><button id="bPause" class="hb" type="button" aria-label="Pause">II</button></div>
+<div id="act" hidden><button id="bBurp" class="ab burp" type="button">BURP ×1</button><button id="bUndo" class="ab" type="button">↶ UNDO</button><button id="bHint" class="ab" type="button">💡 HINT</button></div>
+<div id="ui"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="load"><div class="ld">KELLY KRUNCH<small>Magica Edition · Sample</small></div><div class="bar"><i></i></div></div>
+<script>window.VERSION='4';window.addEventListener('error',e=>{(window.__ERR=window.__ERR||[]).push(String(e.message))});</script>
+<script src="game.js?v=4"></script>
+<script>;(function(){/*swup v2: quiet update check, never auto-reloads mid-visit*/if(window.__swup)return;window.__swup=1;var S=navigator.serviceWorker;if(!S||!/^https?:$/.test(location.protocol))return;var had=!!S.controller;function chk(){try{S.getRegistration().then(function(r){if(r)r.update().catch(function(){})},function(){})}catch(e){}}addEventListener('load',function(){setTimeout(chk,800)});document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});addEventListener('pageshow',function(e){if(e.persisted)chk()});function pill(){if(document.getElementById('swupPill'))return;var b=document.createElement('button');b.id='swupPill';b.type='button';b.textContent='Update ready – tap to refresh';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border:0;border-radius:999px;background:#ffd23f;color:#111;font:600 14px system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:pointer';b.addEventListener('click',function(){location.reload()});(document.body||document.documentElement).appendChild(b)}S.addEventListener('controllerchange',function(){if(!had){had=true;return}pill()})})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})</script>
+</body></html>
