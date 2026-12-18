@@ -1,12 +1,12 @@
 /* Peter's Arcade: cache name starts with pa-live- and only those caches are deleted. Requests outside this folder are not intercepted. */
 /* Only this game's own cache prefix is deleted. */
 var PREFIX = 'pa-live-huck-jimothy-';
-var CACHE = PREFIX + 'v1';
+var CACHE = PREFIX + 'v2';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k.indexOf(PREFIX) === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+  }));
 });
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
