@@ -23,6 +23,7 @@ footer{text-align:center;color:#888;font-size:12px;padding:16px}
 #vCode{box-sizing:border-box;width:100%;height:50px;font:bold 26px "Courier New",monospace;letter-spacing:10px;text-align:center;border:3px solid #fcd858;background:#111;color:#fcfcfc;margin:6px 0}
 .vbtn{box-sizing:border-box;width:100%;min-height:46px;margin-top:8px;font:bold 17px "Courier New",monospace;border:3px solid #fcfcfc;background:#f83838;color:#fff;cursor:pointer}.vbtn:disabled{opacity:.5}
 #vMsg{min-height:20px;color:#ff9a9a;font-size:14px;margin-top:6px}#vGames{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px;text-align:left}#vEmpty{color:#bcbcbc;margin:18px 0}
+#vTest{margin:16px 0 4px;text-align:left}#vTest h4{margin:0 0 8px;color:#fcd858;letter-spacing:3px;text-align:center;font-size:16px}#vTestGames{display:grid;grid-template-columns:1fr;gap:12px}
 </style><!--gate--><style>#gate{display:none}html.gated body>*:not(#gate){display:none!important}html.gated #gate{display:flex}
 #gate{position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:auto}
 #gBox{box-sizing:border-box;width:min(420px,100%);background:#0c0c0c;border:3px solid #fcfcfc;outline:3px solid #f83838;padding:22px 18px;text-align:center}
@@ -118,11 +119,12 @@ $('gGo').addEventListener('click',go);pw.addEventListener('keydown',e=>{if(e.key
 <b>The Vault</b><span>Locked. Enter the code to open.</span></button></div></section>
 <div id="vOv" role="dialog" aria-modal="true" aria-label="Vault"><div id="vBox"><button id="vX" type="button" aria-label="Close">✕</button><div id="vLock"><h3>VAULT</h3><div>Enter the 6-digit code</div>
 <input id="vCode" type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]*" aria-label="Vault code"><button id="vGo" class="vbtn" type="button">OPEN</button><div id="vMsg" role="status"></div></div>
-<div id="vIn" hidden><h3>🔓 THE VAULT</h3><div id="vGames"></div><p id="vEmpty" hidden>The vault is empty.</p><button id="vClose" class="vbtn" type="button">LOCK &amp; CLOSE</button></div></div></div>
+<div id="vIn" hidden><h3>🔓 THE VAULT</h3><div id="vGames"></div><p id="vEmpty" hidden>The vault is empty.</p><section id="vTest" aria-label="Test Games"><h4>Test Games</h4><div id="vTestGames"><div class="card nosmp"><a class="tile" href="magica-samples/kelly-krunch/"><img src="magica-samples/kelly-krunch/cover.png" width="720" height="378" alt="Kelly Krunch — Magica Edition cover"><b>Kelly Krunch — Magica Edition</b><span>Temporary Magica sample. Unlisted test build.</span></a></div><div class="card nosmp"><a class="tile" href="magica-samples/giraffe-getaway-2/"><img src="magica-samples/giraffe-getaway-2/cover.png" width="720" height="378" alt="Kelly&#x27;s Giraffe Getaway Vol. 2 — Magica Edition cover"><b>Kelly&#x27;s Giraffe Getaway Vol. 2 — Magica Edition</b><span>Temporary Magica sample. Unlisted test build.</span></a></div><div class="card nosmp"><a class="tile" href="test-arcade/"><img src="cover.png" width="720" height="378" alt="Test Arcade cover"><b>Test Arcade</b><span>Unlisted review copies. Open the full Test Arcade.</span></a></div></div></section><button id="vClose" class="vbtn" type="button">LOCK &amp; CLOSE</button></div></div></div>
 <script>
 // ===== THE VAULT =====  Add games here (same shape as the main grid). Vault games never show in the main grid.
 // ===== THE VAULT =====  The Vault list lives in vault.json and is only fetched on an owner device after the 6-digit code.
 // It is never in this page, never on a shared link, and never in the sample hub. Edit vault.json to add/remove Vault games.
+// Test Games live only inside the unlocked Vault overlay (#vIn). They never appear on the public arcade grid.
 (()=>{const H='bfbe56885d33f05b961223170f34a0af243bd62f2d0d9d3dfdf4e3fa4058c968',FK='pa_vault_fails',LK='pa_vault_until',IDLE=120000,$=i=>document.getElementById(i);
 if(!document.getElementById('vOv'))return;
 const ov=$('vOv'),code=$('vCode'),go=$('vGo'),msg=$('vMsg'),lockV=$('vLock'),inV=$('vIn');let open=false,idleT=null,tick=null;
